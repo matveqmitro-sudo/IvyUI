@@ -11,8 +11,8 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 SOURCES = {
     "idle": "Hailuo_Video_confident*.mp4",
     "blush": "Hailuo_Video_shy*.mp4",
-    "pout": "vidu-video-3572966632066129.mp4",
-    "wave": "vidu-video-3572961334756263.mp4",
+    "pout": "pout_source.mp4",
+    "wave": "wave_source.mp4",
     "work": "PixVerse_V6_Image*.mp4",
 }
 EXCLUSIONS = {
