@@ -51,14 +51,14 @@ IvyUI — космический настольный интерфейс для 
 
 1. **Скачайте репозиторий.** В PowerShell с установленным Git выполните:
 
-   ```bash
+   ```powershell
    git clone https://github.com/matveqmitro-sudo/IvyUI.git
    cd IvyUI
    ```
 
    Используйте код с осторожностью. Для скачивания без Git нажмите зелёную кнопку **Code → Download ZIP** вверху страницы, распакуйте архив и откройте PowerShell в папке с `ivy.pyw`.
 
-2. Установите Python 3.10+ и [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Запустите Codex и войдите в аккаунт.
+2. Установите Python 3.10+ и [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli). Запустите Codex и войдите в аккаунт.
 3. Создайте виртуальное окружение, установите **PyQt6** и **Pillow** из `requirements.txt` и запустите приложение.
 
    ```powershell
@@ -116,14 +116,14 @@ Install IvyUI on Windows. Perform the installation and report the result.
 
 1. **Download the repository.** With Git installed, run these commands in PowerShell:
 
-   ```bash
+   ```powershell
    git clone https://github.com/matveqmitro-sudo/IvyUI.git
    cd IvyUI
    ```
 
    Use the commands with caution. To download without Git, choose the green **Code → Download ZIP** button at the top of the page, extract the archive, and open PowerShell in the folder containing `ivy.pyw`.
 
-2. Install Python 3.10+ and the [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Start Codex and sign in.
+2. Install Python 3.10+ and the [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli). Start Codex and sign in.
 3. Create a virtual environment, install **PyQt6** and **Pillow** from `requirements.txt`, and start the app.
 
    ```powershell
@@ -140,11 +140,15 @@ Ready-to-use GIFs are in `assets/sprites/`. To rebuild the GIFs from your own MP
 
 ## Поддержка автора / Support the Author
 
-[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?style=flat-square&logo=boosty&logoColor=white)](https://boosty.to/skameycka)
-[![Dalink](https://img.shields.io/badge/Dalink-7C3AED?style=flat-square)](https://dalink.to/skameycka)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Skameyckka)
-[![GitHub Stars](https://img.shields.io/github/stars/matveqmitro-sudo/IvyUI?style=flat-square&logo=github&label=Star&color=E6A700)](https://github.com/matveqmitro-sudo/IvyUI)
+[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?style=flat-square&logo=boosty&logoColor=white)][boosty]
+[![Dalink](https://img.shields.io/badge/Dalink-7C3AED?style=flat-square)][dalink]
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)][telegram]
+[![Star on GitHub](https://img.shields.io/badge/GitHub-Star-E6A700?style=flat-square&logo=github)](https://github.com/matveqmitro-sudo/IvyUI)
 
-**Русский.** Поддержите разработку и новые наборы анимаций на Boosty. Для быстрого доната есть Dalink, для обратной связи и идей — Telegram. Если проект оказался полезным, поставьте ⭐ репозиторию на GitHub.
+**Русский.** Поддержать разработку и новые анимации можно на [Boosty][boosty], отправить быстрый донат через [Dalink][dalink], а поделиться идеями в [Telegram][telegram]. Если проект оказался полезным, поставьте ⭐ репозиторию на GitHub.
 
-**English.** Support development and new animation packs on Boosty, make a quick donation through Dalink, or share feedback and ideas on Telegram. If IvyUI helped you, give the repository a ⭐ on GitHub.
+**English.** Support development and new animation packs on [Boosty][boosty], make a quick donation through [Dalink][dalink], or share feedback and ideas on [Telegram][telegram]. If IvyUI helped you, give the repository a ⭐ on GitHub.
+
+[boosty]: https://boosty.to/skameycka
+[dalink]: https://dalink.to/skameycka
+[telegram]: https://t.me/Skameyckka
