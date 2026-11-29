@@ -140,9 +140,9 @@ Ready-to-use GIFs are in `assets/sprites/`. To rebuild the GIFs from your own MP
 
 ## Поддержка автора / Support the Author
 
-[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?style=flat-square&logo=boosty&logoColor=white)](https://boosty.to)
+[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?style=flat-square&logo=boosty&logoColor=white)](https://boosty.to/skameycka)
 [![Dalink](https://img.shields.io/badge/Dalink-7C3AED?style=flat-square)](https://dalink.to/skameycka)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Skameyckka)
 [![GitHub Stars](https://img.shields.io/github/stars/matveqmitro-sudo/IvyUI?style=flat-square&logo=github&label=Star&color=E6A700)](https://github.com/matveqmitro-sudo/IvyUI)
 
 **Русский.** Поддержите разработку и новые наборы анимаций на Boosty. Для быстрого доната есть Dalink, для обратной связи и идей — Telegram. Если проект оказался полезным, поставьте ⭐ репозиторию на GitHub.

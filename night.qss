@@ -3,6 +3,16 @@ QWidget#sidebar { background: #101524; border: 1px solid #232b44; border-radius:
 QScrollArea#leftSidebar { background: transparent; }
 QFrame#sidebarCard { background: rgba(21, 27, 43, 230); border: 1px solid #3b4265; border-radius: 8px; }
 QScrollArea#leftSidebar QFrame#sidebarCard { border-color: rgba(139, 92, 246, 64); }
+QFrame#supportCard {
+    background: qradialgradient(cx: 0.88, cy: 0.06, radius: 0.95, fx: 0.88, fy: 0.06,
+                                stop: 0 rgba(53, 40, 106, 222), stop: 0.44 rgba(22, 18, 51, 237),
+                                stop: 1 rgba(13, 12, 29, 243));
+    border: 1px solid rgba(128, 108, 225, 142);
+    border-radius: 12px;
+}
+QLabel#supportHeading { color: #ede7ff; font-weight: 600; }
+QLabel#supportStar { color: #c1adff; }
+QLabel#supportStars { color: #998bd1; font-size: 9pt; }
 QLabel#sidebarHeading { color: #d6cff9; font-weight: 600; }
 QLabel#sidebarDetail { color: #a3accd; font-size: 9pt; }
 QPushButton#sidebarChip { font-size: 9pt; padding: 3px 5px; }
@@ -42,6 +52,20 @@ QPushButton#limits:hover, QPushButton#sidebarToggle:hover, QPushButton#messageAc
 QPushButton:disabled { color: #7b849f; background: #171c2c; border-color: #2a3047; }
 QPushButton#primary:enabled { background: #302666; border-color: #6558b4; }
 QPushButton#primary:enabled:hover { background: #453781; border-color: #9a83f5; }
+QPushButton#supportLink {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #26234a, stop: 1 #211d3e);
+    border: 1px solid #514579;
+    border-radius: 8px;
+    color: #ebe6ff;
+    padding: 4px 10px;
+    font-size: 9pt;
+}
+QPushButton#supportLink:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #3e3370, stop: 1 #2d2851);
+    border-color: #9681e6;
+}
+QPushButton#supportLink:pressed { background: #1b1637; border-color: #7664b3; }
+QPushButton#supportLink:focus { border-color: #c8b5ff; }
 QPushButton#chat, QPushButton#selected { text-align: left; }
 QPushButton#selected { background: #2b2752; border-color: #6558a2; }
 QPushButton#delete, QPushButton#rename { padding: 5px 8px; color: #b4a4c9; }

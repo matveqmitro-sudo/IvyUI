@@ -16,10 +16,10 @@ from uuid import uuid4
 from PyQt6.QtCore import (
     QEvent, QEasingCurve, QIODevice, QLockFile, QPoint, QSaveFile, QSettings, QStandardPaths, QTimer, QVariantAnimation, Qt, QUrl,
 )
-from PyQt6.QtGui import QDesktopServices, QFontMetrics, QIcon, QPixmap, QTextCursor
+from PyQt6.QtGui import QColor, QDesktopServices, QFontMetrics, QIcon, QPixmap, QTextCursor
 from PyQt6.QtWidgets import (
-    QAbstractSlider, QApplication, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QInputDialog, QMainWindow,
-    QLineEdit, QMenu, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
+    QAbstractSlider, QApplication, QDialog, QFileDialog, QFrame, QGraphicsDropShadowEffect, QGridLayout,
+    QHBoxLayout, QInputDialog, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
     QVBoxLayout, QWidget,
 )
 
@@ -383,9 +383,8 @@ class Ivy(QMainWindow, Engine):
 
     def eventFilter(self, watched, event):
         if watched is getattr(self, "input_container", None) and event.type() == QEvent.Type.Resize:
-            self.support_card.setFixedHeight(event.size().height())
-            self.support_button.setFixedHeight(self.files_button.height())
-            self.news_button.setFixedHeight(self.files_button.height())
+            height = max(event.size().height(), self.support_card.sizeHint().height())
+            self.support_card.setFixedHeight(height)
         return super().eventFilter(watched, event)
 
     def resizeEvent(self, event):
@@ -569,17 +568,36 @@ class Ivy(QMainWindow, Engine):
         support_row = QHBoxLayout()
         support_row.setContentsMargins(8, 0, 8, 0)
         self.left_panel_layout.addLayout(support_row)
-        support = add_card(support_row, "Поддержка автора")
-        self.support_card = support.parentWidget()
-        self.support_button = self.local_button(
-            "Поддержать автора", lambda: QDesktopServices.openUrl(QUrl("https://boosty.to")), "sidebarChip",
-        )
-        self.news_button = self.local_button(
-            "Telegram / Новости", lambda: QDesktopServices.openUrl(QUrl("https://t.me")), "sidebarChip",
-        )
-        support.addWidget(self.support_button, alignment=Qt.AlignmentFlag.AlignLeft)
-        support.addWidget(self.news_button, alignment=Qt.AlignmentFlag.AlignLeft)
-        support.addStretch(1)
+        self.support_card = self.build_support_card()
+        support_row.addWidget(self.support_card)
+
+    def build_support_card(self):
+        frame, layout = card()
+        frame.setObjectName("supportCard")
+        layout.setContentsMargins(12, 9, 12, 9)
+        layout.setSpacing(6)
+
+        glow = QGraphicsDropShadowEffect(frame)
+        glow.setColor(QColor(118, 91, 234, 100))
+        glow.setBlurRadius(15)
+        glow.setOffset(0, 0)
+        frame.setGraphicsEffect(glow)
+
+        header = QHBoxLayout()
+        header.setSpacing(6)
+        header.addWidget(label("✦", "supportStar"))
+        header.addWidget(self.localize(label("Поддержка автора", "supportHeading"), "Поддержка автора"), 1)
+        header.addWidget(label("·  ✧  ⋆", "supportStars"))
+        layout.addLayout(header)
+        for title, url in (
+            ("Поддержать автора", "https://boosty.to/skameycka"),
+            ("Telegram / Новости", "https://t.me/Skameyckka"),
+        ):
+            link = self.local_button(title, lambda checked=False, url=url: QDesktopServices.openUrl(QUrl(url)), "supportLink")
+            link.setCursor(Qt.CursorShape.PointingHandCursor)
+            layout.addWidget(link)
+        layout.addStretch(1)
+        return frame
 
     def show_workdir(self):
         path = str(self.workdir)
