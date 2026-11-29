@@ -1,13 +1,14 @@
 # IvyUI
 
+- [Русский](#русский) · [Запуск](#запуск-на-windows) · [Спрайты](#спрайты) · [Частые вопросы](#частые-вопросы) · [Поддержка автора](#поддержка-автора--support-the-author)
+- [English](#english) · [Run on Windows](#run-on-windows) · [Sprites](#sprites) · [FAQ](#faq) · [Support the Author](#поддержка-автора--support-the-author)
+
 <img src="assets/logo_animated.gif" width="96" height="96" alt="IvyUI crescent logo">
 
 <p>
   <img src="assets/screenshots/demo_preview.gif" width="70%" alt="IvyUI demo showing the animated starfield, crescent and character, the RU/EN and persona switches, and a command approval card">
   <img src="assets/screenshots/demo_full_character.gif" width="26%" alt="Full-size Ivy cycling through idle, wave, blush, pout, and work">
 </p>
-
-[Русский](#русский) · [English](#english)
 
 ## Русский
 
@@ -59,7 +60,7 @@ IvyUI — космический настольный интерфейс для 
    Используйте код с осторожностью. Для скачивания без Git нажмите зелёную кнопку **Code → Download ZIP** вверху страницы, распакуйте архив и откройте PowerShell в папке с `ivy.pyw`.
 
 2. Установите Python 3.10+ и [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli). Запустите Codex и войдите в аккаунт.
-3. Создайте виртуальное окружение, установите **PyQt6** и **Pillow** из `requirements.txt` и запустите приложение.
+3. Создайте виртуальное окружение, установите **PyQt6** и **Pillow** из `requirements.txt` и запустите приложение с консолью.
 
    ```powershell
    py -3 -m venv .venv
@@ -67,11 +68,24 @@ IvyUI — космический настольный интерфейс для 
    .\.venv\Scripts\python.exe ivy.pyw
    ```
 
-Для запуска без консоли выполните `.\.venv\Scripts\pythonw.exe ivy.pyw`. IvyUI ищет Codex в каталогах из переменной PATH и в стандартном глобальном каталоге npm на Windows. По умолчанию IvyUI запрашивает подтверждения. **Авто-режим** позволяет Codex действовать без подтверждений.
+Для запуска без консоли, как через ярлык автоматической установки, выполните `.\.venv\Scripts\pythonw.exe ivy.pyw`. IvyUI ищет Codex в каталогах из переменной PATH и в стандартном глобальном каталоге npm на Windows. По умолчанию IvyUI запрашивает подтверждения. **Авто-режим** позволяет Codex действовать без подтверждений.
 
-История, заметки, настройки и скриншоты из буфера обмена сохраняются в `$HOME\.codex\IvyUI`. Карточки других вложений ссылаются на исходные файлы. В `config.toml.example` приведён пример настройки характера Codex.
+В `config.toml.example` приведён пример настройки характера Codex.
 
-Готовые GIF-анимации находятся в `assets/sprites/`. Для пересборки из собственных исходных MP4 положите ролики в `assets/` по шаблонам имён из `prepare_sprites.py`, дополнительно установите `opencv-python` и `numpy` и запустите `.\.venv\Scripts\python.exe prepare_sprites.py`.
+### Спрайты
+
+Готовые GIF-анимации находятся в `assets/sprites/`. Для пересборки положите свои MP4 в `assets/` по шаблонам имён из `prepare_sprites.py`. Из папки IvyUI установите дополнительные зависимости и запустите скрипт.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install opencv-python numpy
+.\.venv\Scripts\python.exe prepare_sprites.py
+```
+
+### Частые вопросы
+
+- **Что делать, если `py -3` не найден?** Выполните `python --version`. Если команда показывает Python 3.10 или новее, создайте окружение командой `python -m venv .venv`. Если `python` тоже недоступен, установите Python 3.10+ с добавлением в PATH и откройте новое окно PowerShell.
+- **Что делать, если папка установки или ярлык уже заняты?** Используйте существующий клон IvyUI, если он есть. Если `~/.codex/IvyUI` занята другими файлами, выберите свободную папку для клона и сохраните существующий `~/.codex/config.toml`. Если `Айви.lnk` указывает на другое приложение, задайте новому ярлыку другое имя.
+- **Где хранятся данные и спрайты?** История, заметки, настройки и скриншоты из буфера обмена сохраняются в `$HOME\.codex\IvyUI`. Карточки других вложений ссылаются на исходные файлы. Готовые спрайты лежат в `assets/sprites/` внутри клона.
 
 ## English
 
@@ -124,7 +138,7 @@ Install IvyUI on Windows. Perform the installation and report the result.
    Use the commands with caution. To download without Git, choose the green **Code → Download ZIP** button at the top of the page, extract the archive, and open PowerShell in the folder containing `ivy.pyw`.
 
 2. Install Python 3.10+ and the [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli). Start Codex and sign in.
-3. Create a virtual environment, install **PyQt6** and **Pillow** from `requirements.txt`, and start the app.
+3. Create a virtual environment, install **PyQt6** and **Pillow** from `requirements.txt`, and start the app with a console.
 
    ```powershell
    py -3 -m venv .venv
@@ -132,11 +146,24 @@ Install IvyUI on Windows. Perform the installation and report the result.
    .\.venv\Scripts\python.exe ivy.pyw
    ```
 
-Run `.\.venv\Scripts\pythonw.exe ivy.pyw` to launch without a console. IvyUI looks for Codex on PATH and in the default global npm directory on Windows. IvyUI asks for approval by default. **Auto mode** lets Codex act without prompting.
+To launch without a console, as the automatic setup shortcut does, run `.\.venv\Scripts\pythonw.exe ivy.pyw`. IvyUI looks for Codex on PATH and in the default global npm directory on Windows. IvyUI asks for approval by default. **Auto mode** lets Codex act without prompting.
 
-Chat history, notes, preferences, and screenshots pasted from the clipboard are stored in `$HOME\.codex\IvyUI`. Other attachment cards link to the original files. See `config.toml.example` for an example of how to configure the Codex persona.
+See `config.toml.example` for an example of how to configure the Codex persona.
 
-Ready-to-use GIFs are in `assets/sprites/`. To rebuild the GIFs from your own MP4 clips, place the clips in `assets/` and follow the filename patterns in `prepare_sprites.py`. Install `opencv-python` and `numpy`, then run `.\.venv\Scripts\python.exe prepare_sprites.py`.
+### Sprites
+
+Ready-to-use GIFs are in `assets/sprites/`. To rebuild them, put your MP4 clips in `assets/` using the filename patterns in `prepare_sprites.py`. From the IvyUI directory, install the extra dependencies and run the script.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install opencv-python numpy
+.\.venv\Scripts\python.exe prepare_sprites.py
+```
+
+### FAQ
+
+- **What if `py -3` is missing?** Run `python --version`. If it reports Python 3.10 or later, create the environment with `python -m venv .venv`. If `python` is also unavailable, install Python 3.10 or later, add it to PATH, and open a new PowerShell window.
+- **What if the installation folder or shortcut is already in use?** Reuse an existing IvyUI checkout. If `~/.codex/IvyUI` contains unrelated files, choose an unused folder for the clone and keep your existing `~/.codex/config.toml`. If `Айви.lnk` points to another app, give the new shortcut a different name.
+- **Where are data and sprites stored?** Chat history, notes, preferences, and screenshots pasted from the clipboard are stored in `$HOME\.codex\IvyUI`. Other attachment cards link to the original files. Ready-to-use sprites are in `assets/sprites/` inside the checkout.
 
 ## Поддержка автора / Support the Author
 
