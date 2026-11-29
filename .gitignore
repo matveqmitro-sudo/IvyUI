@@ -1,0 +1,17 @@
+/chats/
+/notes.txt
+/quick_tasks.json
+/temp_clipboard/
+/preferences.ini
+/preferences.ini.*
+/ivy.lock
+/.venv/
+/config.toml
+__pycache__/
+*.py[cod]
+*.log
+*.mp4
+config.json
+/assets/sprites/*/
+.env
+.env.*
