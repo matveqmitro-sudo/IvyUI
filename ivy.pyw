@@ -385,6 +385,7 @@ class Ivy(QMainWindow, Engine):
         if watched is getattr(self, "input_container", None) and event.type() == QEvent.Type.Resize:
             self.support_card.setFixedHeight(event.size().height())
             self.support_button.setFixedHeight(self.files_button.height())
+            self.news_button.setFixedHeight(self.files_button.height())
         return super().eventFilter(watched, event)
 
     def resizeEvent(self, event):
@@ -570,15 +571,15 @@ class Ivy(QMainWindow, Engine):
         self.left_panel_layout.addLayout(support_row)
         support = add_card(support_row, "Поддержка автора")
         self.support_card = support.parentWidget()
-        caption = self.localize(label("Нравится Айви? Поддержи развитие проекта на GitHub ⭐", "sidebarDetail"),
-                                "Нравится Айви? Поддержи развитие проекта на GitHub ⭐")
-        caption.setWordWrap(True)
-        support.addWidget(caption)
-        support.addStretch(1)
         self.support_button = self.local_button(
-            "Открыть GitHub", lambda: QDesktopServices.openUrl(QUrl("https://github.com/matveqmitro-sudo/IvyUI")), "sidebarChip",
+            "Поддержать автора", lambda: QDesktopServices.openUrl(QUrl("https://boosty.to")), "sidebarChip",
+        )
+        self.news_button = self.local_button(
+            "Telegram / Новости", lambda: QDesktopServices.openUrl(QUrl("https://t.me")), "sidebarChip",
         )
         support.addWidget(self.support_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        support.addWidget(self.news_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        support.addStretch(1)
 
     def show_workdir(self):
         path = str(self.workdir)

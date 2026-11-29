@@ -1,8 +1,11 @@
 # IvyUI
 
-<img src="assets/moon.png" width="96" height="96" alt="IvyUI crescent logo">
+<img src="assets/logo_animated.gif" width="96" height="96" alt="IvyUI crescent logo">
 
-<img src="assets/screenshots/demo_preview.gif" width="1060" alt="IvyUI demo showing the animated starfield, crescent and character, the RU/EN and persona switches, and a command approval card">
+<p>
+  <img src="assets/screenshots/demo_preview.gif" width="70%" alt="IvyUI demo showing the animated starfield, crescent and character, the RU/EN and persona switches, and a command approval card">
+  <img src="assets/screenshots/demo_full_character.gif" width="26%" alt="Full-size Ivy cycling through idle, wave, blush, pout, and work">
+</p>
 
 [Русский](#русский) · [English](#english)
 
@@ -23,24 +26,46 @@ IvyUI — космический настольный интерфейс для 
 
 ```text
 Установи IvyUI на Windows. Выполни установку сам и сообщи результат.
-1. Клонируй https://github.com/matveqmitro-sudo/IvyUI.git в ~/.codex/IvyUI. Если там уже есть клон этого репозитория, используй его. Если папка занята другими файлами, сообщи об этом и сохрани их.
-2. Создай .venv через py -3 -m venv .venv, если окружения ещё нет. Установи requirements.txt через .\.venv\Scripts\python.exe -m pip install -r requirements.txt.
-3. Скопируй config.toml.example в ~/.codex/config.toml, если этого файла ещё нет. Сохрани существующий конфиг Codex, если он есть.
-4. Найди фактическую папку рабочего стола через [Environment]::GetFolderPath('DesktopDirectory'). Создай ярлык «Айви.lnk» с помощью WScript.Shell. Укажи абсолютный путь к .venv\Scripts\pythonw.exe как цель, абсолютный путь к ivy.pyw в кавычках как аргумент, папку IvyUI как рабочую папку и assets\ivy.ico как значок. Если одноимённый ярлык уже существует и указывает на другое приложение, сохрани его и сообщи о конфликте.
-5. Проверь, что зависимости установились, а цель и аргумент ярлыка существуют. Сообщи путь к ярлыку и результат проверки.
+1. В каталоге ~/.codex выполни:
+   git clone https://github.com/matveqmitro-sudo/IvyUI.git
+   Если там уже есть клон этого репозитория, используй его. Если
+   папка занята другими файлами, сообщи об этом и сохрани их.
+2. Создай .venv через py -3 -m venv .venv, если окружения ещё нет.
+   Установи requirements.txt через .\.venv\Scripts\python.exe -m pip
+   install -r requirements.txt.
+3. Скопируй config.toml.example в ~/.codex/config.toml, если этого
+   файла ещё нет. Сохрани существующий конфиг Codex, если он есть.
+4. Найди фактическую папку рабочего стола через
+   [Environment]::GetFolderPath('DesktopDirectory'). Создай ярлык
+   «Айви.lnk» с помощью WScript.Shell. Укажи абсолютный путь к
+   .venv\Scripts\pythonw.exe как цель, абсолютный путь к ivy.pyw в
+   кавычках как аргумент, папку IvyUI как рабочую папку и
+   assets\ivy.ico как значок. Если одноимённый ярлык уже существует
+   и указывает на другое приложение, сохрани его и сообщи о
+   конфликте.
+5. Проверь, что зависимости установились, а цель и аргумент ярлыка
+   существуют. Сообщи путь к ярлыку и результат проверки.
 ```
 
 #### Способ 2: Ручная установка
 
-1. Установите Python 3.10+ и [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Запустите Codex и войдите в аккаунт.
-2. Клонируйте репозиторий или распакуйте его архив. Затем откройте PowerShell в папке с `ivy.pyw`.
+1. **Скачайте репозиторий.** В PowerShell с установленным Git выполните:
+
+   ```bash
+   git clone https://github.com/matveqmitro-sudo/IvyUI.git
+   cd IvyUI
+   ```
+
+   Используйте код с осторожностью. Для скачивания без Git нажмите зелёную кнопку **Code → Download ZIP** вверху страницы, распакуйте архив и откройте PowerShell в папке с `ivy.pyw`.
+
+2. Установите Python 3.10+ и [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Запустите Codex и войдите в аккаунт.
 3. Создайте виртуальное окружение, установите **PyQt6** и **Pillow** из `requirements.txt` и запустите приложение.
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe ivy.pyw
-```
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe ivy.pyw
+   ```
 
 Для запуска без консоли выполните `.\.venv\Scripts\pythonw.exe ivy.pyw`. IvyUI ищет Codex в каталогах из переменной PATH и в стандартном глобальном каталоге npm на Windows. По умолчанию IvyUI запрашивает подтверждения. **Авто-режим** позволяет Codex действовать без подтверждений.
 
@@ -65,27 +90,61 @@ Start Codex CLI by running `codex` in PowerShell on Windows and paste the entire
 
 ```text
 Install IvyUI on Windows. Perform the installation and report the result.
-1. Clone https://github.com/matveqmitro-sudo/IvyUI.git into ~/.codex/IvyUI. Reuse an existing checkout of this repository. If the directory contains unrelated files, preserve them and report the conflict.
-2. If .venv is missing, create it with py -3 -m venv .venv. Install requirements.txt with .\.venv\Scripts\python.exe -m pip install -r requirements.txt.
-3. Copy config.toml.example to ~/.codex/config.toml if that file is missing. Preserve any existing Codex configuration.
-4. Find the actual desktop folder with [Environment]::GetFolderPath('DesktopDirectory'). Create a shortcut named Айви.lnk using WScript.Shell. Use the absolute path to .venv\Scripts\pythonw.exe as the target, the quoted absolute path to ivy.pyw as the argument, the IvyUI directory as the working directory, and assets\ivy.ico as the icon. If a shortcut with that name points to another app, preserve it and report the conflict.
-5. Verify that the dependencies installed and that the shortcut target and script exist. Report the shortcut path and verification result.
+1. From the ~/.codex directory, run:
+   git clone https://github.com/matveqmitro-sudo/IvyUI.git
+   Reuse an existing checkout of this repository. If the directory
+   contains unrelated files, preserve them and report the conflict.
+2. If .venv is missing, create it with py -3 -m venv .venv. Install
+   requirements.txt with .\.venv\Scripts\python.exe -m pip install
+   -r requirements.txt.
+3. Copy config.toml.example to ~/.codex/config.toml if that file is
+   missing. Preserve any existing Codex configuration.
+4. Find the actual desktop folder with
+   [Environment]::GetFolderPath('DesktopDirectory'). Create a
+   shortcut named Айви.lnk using WScript.Shell. Use the absolute
+   path to .venv\Scripts\pythonw.exe as the target, the quoted
+   absolute path to ivy.pyw as the argument, the IvyUI directory as
+   the working directory, and assets\ivy.ico as the icon. If a
+   shortcut with that name points to another app, preserve it and
+   report the conflict.
+5. Verify that the dependencies installed and that the shortcut
+   target and script exist. Report the shortcut path and
+   verification result.
 ```
 
 #### Method 2: Manual installation
 
-1. Install Python 3.10+ and the [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Start Codex and sign in.
-2. Clone the repository or extract its archive. Then open PowerShell in the directory containing `ivy.pyw`.
+1. **Download the repository.** With Git installed, run these commands in PowerShell:
+
+   ```bash
+   git clone https://github.com/matveqmitro-sudo/IvyUI.git
+   cd IvyUI
+   ```
+
+   Use the commands with caution. To download without Git, choose the green **Code → Download ZIP** button at the top of the page, extract the archive, and open PowerShell in the folder containing `ivy.pyw`.
+
+2. Install Python 3.10+ and the [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Start Codex and sign in.
 3. Create a virtual environment, install **PyQt6** and **Pillow** from `requirements.txt`, and start the app.
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe ivy.pyw
-```
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe ivy.pyw
+   ```
 
 Run `.\.venv\Scripts\pythonw.exe ivy.pyw` to launch without a console. IvyUI looks for Codex on PATH and in the default global npm directory on Windows. IvyUI asks for approval by default. **Auto mode** lets Codex act without prompting.
 
 Chat history, notes, preferences, and screenshots pasted from the clipboard are stored in `$HOME\.codex\IvyUI`. Other attachment cards link to the original files. See `config.toml.example` for an example of how to configure the Codex persona.
 
 Ready-to-use GIFs are in `assets/sprites/`. To rebuild the GIFs from your own MP4 clips, place the clips in `assets/` and follow the filename patterns in `prepare_sprites.py`. Install `opencv-python` and `numpy`, then run `.\.venv\Scripts\python.exe prepare_sprites.py`.
+
+## Поддержка автора / Support the Author
+
+[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?style=flat-square&logo=boosty&logoColor=white)](https://boosty.to)
+[![Dalink](https://img.shields.io/badge/Dalink-7C3AED?style=flat-square)](https://dalink.to/skameycka)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me)
+[![GitHub Stars](https://img.shields.io/github/stars/matveqmitro-sudo/IvyUI?style=flat-square&logo=github&label=Star&color=E6A700)](https://github.com/matveqmitro-sudo/IvyUI)
+
+**Русский.** Поддержите разработку и новые наборы анимаций на Boosty. Для быстрого доната есть Dalink, для обратной связи и идей — Telegram. Если проект оказался полезным, поставьте ⭐ репозиторию на GitHub.
+
+**English.** Support development and new animation packs on Boosty, make a quick donation through Dalink, or share feedback and ideas on Telegram. If IvyUI helped you, give the repository a ⭐ on GitHub.
