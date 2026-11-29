@@ -2,6 +2,8 @@
 
 <img src="assets/moon.png" width="96" height="96" alt="IvyUI crescent logo">
 
+<img src="assets/screenshots/demo_preview.gif" width="1060" alt="IvyUI demo showing the animated starfield, crescent and character, the RU/EN and persona switches, and a command approval card">
+
 [Русский](#русский) · [English](#english)
 
 ## Русский
@@ -14,6 +16,21 @@ IvyUI — космический настольный интерфейс для 
 - **Язык и вложения.** Переключатель RU / EN меняет язык интерфейса. Скриншоты можно вставить через **Ctrl+V**. Файлы можно перетащить или выбрать через кнопку «Файлы».
 
 ### Запуск на Windows
+
+#### Способ 1: Автоматическая установка через Codex CLI (рекомендуется)
+
+Откройте Codex CLI командой `codex` в PowerShell на Windows и вставьте запрос ниже целиком. Для установки нужны Git и Python 3.10+.
+
+```text
+Установи IvyUI на Windows. Выполни установку сам и сообщи результат.
+1. Клонируй https://github.com/matveqmitro-sudo/IvyUI.git в ~/.codex/IvyUI. Если там уже есть клон этого репозитория, используй его. Если папка занята другими файлами, сообщи об этом и сохрани их.
+2. Создай .venv через py -3 -m venv .venv, если окружения ещё нет. Установи requirements.txt через .\.venv\Scripts\python.exe -m pip install -r requirements.txt.
+3. Скопируй config.toml.example в ~/.codex/config.toml, если этого файла ещё нет. Сохрани существующий конфиг Codex, если он есть.
+4. Найди фактическую папку рабочего стола через [Environment]::GetFolderPath('DesktopDirectory'). Создай ярлык «Айви.lnk» с помощью WScript.Shell. Укажи абсолютный путь к .venv\Scripts\pythonw.exe как цель, абсолютный путь к ivy.pyw в кавычках как аргумент, папку IvyUI как рабочую папку и assets\ivy.ico как значок. Если одноимённый ярлык уже существует и указывает на другое приложение, сохрани его и сообщи о конфликте.
+5. Проверь, что зависимости установились, а цель и аргумент ярлыка существуют. Сообщи путь к ярлыку и результат проверки.
+```
+
+#### Способ 2: Ручная установка
 
 1. Установите Python 3.10+ и [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Запустите Codex и войдите в аккаунт.
 2. Клонируйте репозиторий или распакуйте его архив. Затем откройте PowerShell в папке с `ivy.pyw`.
@@ -41,6 +58,21 @@ IvyUI is a space-themed Windows desktop interface for the OpenAI Codex CLI. The 
 - **Language and attachments.** Use the RU / EN switch to change the interface language. Paste screenshots with **Ctrl+V**. To attach files, drag them into the window or click **Files**.
 
 ### Run on Windows
+
+#### Method 1: Automatic installation with Codex CLI (recommended)
+
+Start Codex CLI by running `codex` in PowerShell on Windows and paste the entire prompt below. Git and Python 3.10+ are required.
+
+```text
+Install IvyUI on Windows. Perform the installation and report the result.
+1. Clone https://github.com/matveqmitro-sudo/IvyUI.git into ~/.codex/IvyUI. Reuse an existing checkout of this repository. If the directory contains unrelated files, preserve them and report the conflict.
+2. If .venv is missing, create it with py -3 -m venv .venv. Install requirements.txt with .\.venv\Scripts\python.exe -m pip install -r requirements.txt.
+3. Copy config.toml.example to ~/.codex/config.toml if that file is missing. Preserve any existing Codex configuration.
+4. Find the actual desktop folder with [Environment]::GetFolderPath('DesktopDirectory'). Create a shortcut named Айви.lnk using WScript.Shell. Use the absolute path to .venv\Scripts\pythonw.exe as the target, the quoted absolute path to ivy.pyw as the argument, the IvyUI directory as the working directory, and assets\ivy.ico as the icon. If a shortcut with that name points to another app, preserve it and report the conflict.
+5. Verify that the dependencies installed and that the shortcut target and script exist. Report the shortcut path and verification result.
+```
+
+#### Method 2: Manual installation
 
 1. Install Python 3.10+ and the [OpenAI Codex CLI](https://developers.openai.com/codex/cli/). Start Codex and sign in.
 2. Clone the repository or extract its archive. Then open PowerShell in the directory containing `ivy.pyw`.
